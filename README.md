@@ -8,8 +8,8 @@ Structured static and dynamic analysis of 32-bit x86 ELF reverse-engineering cha
 
 | Case | Target Type | Key Techniques Observed | Analysis Tools |
 | :--- | :--- | :--- | :--- |
-| [01 — `01-ex`](cases/case_01/README.md) | 32-bit x86 ELF (unstripped) | Single-byte XOR (`0x2A`) check, first-char branch guard (`'B'`), null-terminator input pitfall | `file`, `strings`, IDA, GDB |
-| [02 — `02-ex`](cases/case_02/README.md) | 32-bit x86 ELF (unstripped) | Runtime unpacking via `mprotect` (`PROT_WRITE`/`PROT_EXEC` → `PROT_EXEC`) & `memcpy`, double/rolling XOR, `.init_array` anti-VM (`popen`) & anti-debug (`fork`/`ptrace`), 10-char key recovery | `file`, `strings`, IDA, GDB |
+| [01: `01-ex`](cases/case_01/README.md) | 32-bit x86 ELF (unstripped) | Single-byte XOR (`0x2A`) check, first-char branch guard (`'B'`), null-terminator input pitfall | `file`, `strings`, IDA, GDB |
+| [02: `02-ex`](cases/case_02/README.md) | 32-bit x86 ELF (unstripped) | Runtime unpacking via `mprotect` (`PROT_WRITE`/`PROT_EXEC` → `PROT_EXEC`) & `memcpy`, double/rolling XOR, `.init_array` anti-VM (`popen`) & anti-debug (`fork`/`ptrace`), 10-char key recovery | `file`, `strings`, IDA, GDB |
 
 ## Workflow & Tooling
 - **Triage & Strings:** `file` for architecture/linking/symbol checks; `strings` for readable indicators, symbols, and suspicious literals.
@@ -17,5 +17,5 @@ Structured static and dynamic analysis of 32-bit x86 ELF reverse-engineering cha
 - **Dynamic Analysis & Debugging:** Breakpoints, register/memory inspection, fork handling (`follow-fork-mode`, `detach-on-fork`), and live XOR evaluation in **GDB**.
 
 ## Repository Structure
-- `cases/` — Individual executable binaries and supporting case studies
+- `cases/` — Individual executable binaries with detailed overview
 - `docs/` — Complete report pdf(s)
